@@ -54,17 +54,18 @@ Lei vai em `lei`, a terceira forma (uma só entre `processo`, `precedente` e `le
 trecho: "…", data: "AAAA-MM-DD"}`. O `trecho` é o texto que a peça põe entre aspas (reticências separam pedaços). A `data` é a do
 fato que a peça invoca, não a de hoje: é ela que escolhe a redação. Sem `data`, vale hoje, e uma peça sobre fato antigo
 sairia conferida contra a lei de agora. Se a peça não diz a data do fato, tire-a dos autos ou pergunte; não presuma.
-O resultado tem dois níveis. `lei`: `achou`, `nao_encontrado`, `ambiguo`, `nao_reconhecido`, `sem_texto` (o Planalto não
-publica o texto) ou `fora_da_vigencia`. Com o dispositivo achado, `na_data` diz a redação do dia e `trecho`:
+O resultado tem dois níveis. `lei`: `achou`, `nao_encontrado`, `ambiguo` (com as candidatas no aviso), `nao_reconhecido`,
+`sem_texto` (o Planalto não publica o texto) ou `fora_da_vigencia`. Com o dispositivo achado, `na_data` diz a redação do dia e `trecho`:
 - **`esta`**: o trecho está na redação da data.
 - **`com_diferencas`**: está, com palavras diferentes; vem a passagem real.
 - **`esta_em_outra_redacao`**: é de uma redação anterior ou posterior; vem qual e de quando a quando. Pode ser a peça
   citando a lei de hoje para fato antigo (ou o contrário). Confira a data do fato antes de apontar erro.
 - **`esta_em_outro_dispositivo`**: o texto existe na mesma norma, em outro artigo ou parágrafo: a peça errou o endereço.
 - **`nao_esta`**: não achou nem na redação da data, nem nas outras, nem em outro dispositivo da norma.
-Sem `trecho`, confere que o dispositivo existe e sua situação na data. Como a de julgado, a conferência de lei não diz
-"falso"; e, como em `ler_lei`, `sem_revogacao_expressa` não é "vigente". Para ler o dispositivo inteiro, a trilha ou as
-outras redações, `ler_lei` pelo `id`.
+Sem `trecho`, confere que o dispositivo existe e qual redação produzia efeitos na data; na janela de uma redação de data
+incerta, `na_data` diz as duas possíveis. Como a de julgado, a conferência de lei não diz "falso"; e o servidor não diz
+"vigente": revogação tácita e inconstitucionalidade só como o Planalto as escreve. Para ler o dispositivo inteiro, a
+trilha ou as outras redações, `ler_lei` pelo `id`, na mesma data.
 
 Citação sem número, só com trecho: `conferir_citacoes` procura a frase na ementa e no dispositivo do tribunal informado (até
 três por chamada). Fora disso, `buscar_julgados` no tribunal citado com termos distintivos da ementa transcrita e

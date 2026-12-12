@@ -88,9 +88,10 @@ que as partes invocaram, não só o precedente qualificado.
    fundamentos determinantes estão no voto condutor do caso-líder: `ler_julgado` pelo `id` com `consulta` nos termos da
    questão; o `ler_julgado` confirma o papel em `precedentes`. Sem `id`, o caso-líder não está no acervo: diga isso e indique
    a `url_oficial`.
-3. **Lei invocada.** Cada dispositivo que as partes e a minuta citam se lê em `ler_lei` na redação do dia do fato (`data`) e se
-   confere em `conferir_citacoes`, forma `lei`; a redação de hoje pode não ser a que rege o fato. `sem_revogacao_expressa` não é
-   "vigente". Veja `pesquisar-jurisprudencia`, "A lei".
+3. **Lei invocada.** Cada dispositivo que as partes e a minuta citam se lê em `ler_lei` na redação da data que o caso pede
+   (`data`, em regra a do fato) e se confere em `conferir_citacoes`, forma `lei`; a redação de hoje pode não ser a que rege
+   o fato. Data incerta traz as redações possíveis: a escolha é direito intertemporal, da decisão. Veja
+   `pesquisar-jurisprudencia`, "A lei".
 4. **Julgado comum.** `conferir_citacoes` o localiza; `ler_julgado` dá a ementa, as datas e o dispositivo, que diz se decidiu
    o mérito, e o texto diz o órgão e o relator, como o tribunal os escreveu.
 5. **A minuta.** Leia-a no agente e marque cada item: enfrenta (cita e dá a razão de seguir ou afastar), só menciona,

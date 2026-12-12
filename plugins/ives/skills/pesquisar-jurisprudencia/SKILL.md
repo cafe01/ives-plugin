@@ -60,35 +60,36 @@ texto como o Planalto o publica e as redações anteriores de cada dispositivo. 
 citada de memória não é fonte conferida: leia-a.
 
 - **Pelo nome, como se escreve na peça.** `ler_lei` com `referencias` (até 10 por chamada, uma consulta):
-  `"CLT art. 477 § 8º"`, `"art. 7º, parágrafo único, da LC 150"`, `"arts. 186 e 927 do CC"`. Só a norma (`"LC 150"`) traz a
-  ficha e o sumário. O `id` de uma resposta anterior também se pede. Apelido que o servidor não conhece volta
-  `nao_reconhecido` com sugestões: escolha entre elas, não adivinhe.
-- **Para se orientar ou ler em volta.** `ver: "sumario"` mostra a árvore da norma com a faixa de artigos; `ver: "entorno"`, a
-  seção que contém o dispositivo; `ver: "historico"`, todas as redações dele, com o intervalo e a lei que deu cada uma.
-  Esses três pedem uma referência só. O inciso vem com o caput na trilha; leia a trilha antes de concluir.
+  `"CDC art. 14 § 3º"`, `"art. 7º, parágrafo único, da LC 150"`, `"arts. 186 e 927 do CC"`, ou a `chave` de uma resposta
+  (`L8078.1990:art14:par3`). Só a norma (`"LC 150"`) traz o texto, ou o sumário quando é longa. Referência ilegível, sem
+  a norma, com nome que o servidor não conhece ou que serve a mais de uma norma volta como erro, com o formato ou as
+  candidatas: escolha entre elas, não adivinhe.
+- **A data é do caso.** `data` é obrigatória: AAAA-MM-DD ou `"hoje"`. A redação que vale é a que produzia efeitos no
+  dia que o caso pede (o do fato, em regra), não a de hoje. Escolher essa data é juízo seu; o servidor serve qualquer
+  uma e não a escolhe. Se a peça não diz a data, tire-a dos autos ou pergunte; não presuma.
+- **O que volta.** `status`: `achou`; `nao_encontrado` (a norma ou o dispositivo não está no acervo: não prova que não
+  exista); `fora_da_vigencia` (a data cai antes do início ou depois do fim da norma, as duas datas certas; o servidor
+  não troca de norma sozinho: o art. 85 do CPC/2015 não é o do CPC/1973). `texto` traz o dispositivo com os filhos, e o
+  caput na trilha (`trilha`): leia a trilha antes de concluir. `redacao` diz desde quando a redação produz efeitos, por
+  qual fórmula da cláusula de vigência (`publicacao`, `prazo`, `data_expressa`), até quando e quem a deu (`dada_por`).
+- **Data incerta.** Quando a cláusula de vigência não tem fórmula fixa (vigência composta, "produção de efeitos",
+  medida provisória que caiu e o texto anterior que voltou), `desde_origem` vem `incerta`, com a `clausula` literal; na
+  data dentro da janela, `redacoes_possiveis` traz as duas redações que podem valer, em vez de escolher uma. Qual vale é
+  direito intertemporal: leve as duas ao usuário e diga de que depende a escolha.
+- **Para se orientar.** `ver: "sumario"` mostra a árvore da norma com a faixa de artigos; `ver: "historico"`, todas as
+  redações do dispositivo, cada uma com desde, a fórmula, até e quem a deu. Os dois pedem uma referência só.
 - **Sem o número da lei.** `buscar_leis` com os termos da lei ou do instituto ("superendividamento", `"hora extraordinária"`),
-  na mesma sintaxe de `buscar_julgados`; `normas` restringe a uma ou mais leis ("LC 150") e `tipos` ao gênero. As
-  normas que casam pelo nome ou pela ementa vêm no topo. Ato de efeito concreto (crédito, denominação, nomeação) só
-  entra com `concretos`.
-- **A data do fato.** A redação que vale é a do dia do fato, não a de hoje. Mande `data` (AAAA-MM-DD, dia de Brasília) em
-  `ler_lei`, em `buscar_leis` e em `conferir_citacoes`; sem ela, é hoje, e a resposta diz a data usada. `na_data` conta
-  se a de hoje difere e se a trilha (o caput) tem outra redação. Norma que ainda não vigia naquele dia vem
-  `fora_da_vigencia`, e o servidor não troca de norma sozinho (o art. 85 do CPC/2015 não é o do CPC/1973). Norma
-  revogada que ainda rege o fato lê-se inteira, com quem a revogou e desde quando.
-- **Data incerta.** Quando a fonte não permite provar a redação do dia (vigência diferida, medida provisória), a
-  resposta traz `redacoes_possiveis`, cada uma com o que a sustenta, em vez de escolher uma. Leve as duas ao usuário e
-  diga de que fato da data depende a escolha.
-- **Situação não é vigência.** `situacao: sem_revogacao_expressa` quer dizer que nenhum ato da fonte a revoga; revogação
-  tácita e inconstitucionalidade não estão marcadas. As "Vide ADI nº…" do Planalto vêm em `notas`, literais: leia-as e
-  cite. Nunca escreva "vigente" como conclusão sobre a lei. Alteração publicada e ainda não consolidada pelo
-  Planalto vem avisada, com o texto da lei alteradora.
-- **Da lei aos julgados.** `aplicacoes` traz a `chave`, a contagem por tribunal e a granularidade (`inciso`). Passe a
-  chave em `buscar_julgados` com `filtros.aplica` e `tribunais`. A remissão vai até o inciso: peça o dispositivo que
-  importa ("art. 85, § 11, do CPC", "art. 5º, LXXIV, da CF"); o parágrafo e o caput trazem também os incisos deles; a
-  alínea é cortada no inciso, com aviso. Citar o dispositivo não é aplicá-lo; leia antes de afirmar.
-- **O que não achou.** `nao_encontrado` diz o ancestral que existe e os filhos ("o art. 477 tem §§ 1º a 10"), e às vezes o
-  fato histórico (renumeração). `sem_texto`: a norma está no cadastro, mas o Planalto não a publica em HTML; leia na
-  fonte oficial (`url`). Diga a cobertura; a busca vazia não prova que a lei não existe.
+  na mesma sintaxe de `buscar_julgados` (por palavras, não por sentido), no texto vigente dos artigos; `normas` restringe
+  a uma ou mais leis ("CLT", "LC 150" ou a chave). Cada item traz a `chave`, a norma, o rótulo e o trecho. Ato de efeito
+  concreto (crédito, denominação) fica fora da busca e continua legível em `ler_lei`. A lista não esgota o tema; leia o
+  dispositivo em `ler_lei`, na data do caso.
+- **O que o Planalto escreve, literal.** `norma.situacao_fonte` ("Revogada pela Lei nº…") e `notas` ("Vide ADI nº…") são o
+  texto da fonte: leia-os e cite. Revogação tácita e inconstitucionalidade que o Planalto não marca não estão no
+  servidor. Nunca escreva "vigente" como conclusão sobre a lei.
+- **Da lei aos julgados.** A `chave` do dispositivo é também o filtro de `buscar_julgados` (`filtros.aplica`, com
+  `tribunais`). A remissão vai até o inciso: peça o dispositivo que importa ("art. 85, § 11, do CPC", "art. 5º, LXXIV, da
+  CF"); o parágrafo e o caput trazem também os incisos deles; a alínea é cortada no inciso, com aviso. Citar o
+  dispositivo não é aplicá-lo; leia antes de afirmar.
 
 ## Sigilo quando a pesquisa serve a um processo
 
