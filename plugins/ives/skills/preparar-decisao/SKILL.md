@@ -1,6 +1,6 @@
 ---
 name: preparar-decisao
-description: Trabalho do gabinete (juiz, desembargador, assessoria) sobre um processo, com o Ives — triagem do que vincula e de tema afetado com suspensão, conferência das citações das duas partes, o quadro do que as partes invocaram e a minuta ainda não enfrentou (CPC, art. 489, § 1º, VI), como decide o órgão que revisa e o valor do dano moral pelo método bifásico. Use quando o pedido vier do gabinete ou falar em triagem, sobrestamento, prognóstico, valor da indenização, minuta de sentença, voto ou decisão. Entrega fatos e quadros, e prognóstico ou minuta quando pedidos; a decisão é do juiz.
+description: Trabalho do gabinete (juiz, desembargador, assessoria) sobre um processo, com o Ives — triagem do que vincula e de tema com suspensão, conferência das citações das duas partes, o quadro do que as partes invocaram e a minuta ainda não enfrentou (CPC, art. 489, § 1º, VI), como decide o órgão que revisa e o valor do dano moral pelo método bifásico. Use quando o pedido vier do gabinete ou falar em triagem, sobrestamento, prognóstico, valor da indenização, minuta de sentença, voto ou decisão. Entrega fatos e quadros, e prognóstico ou minuta quando pedidos; a decisão é do juiz.
 ---
 
 # Preparar a decisão
@@ -22,7 +22,7 @@ mais.
 
 As peças, a minuta e os dados das partes ficam no agente. Ao servidor vão só:
 
-- números de precedente, em `consultar_precedentes.itens` (`"Tema 1.289/STJ"`);
+- números de precedente, em `consultar_precedentes.referencias` (`"Tema 1.289/STJ"`);
 - citações estruturadas, em `conferir_citacoes`: tribunal, número do julgado citado, relator, datas e o trecho que a
   peça atribui a ele, entre aspas;
 - termos de busca jurídicos, escritos como o tribunal escreve.
@@ -41,16 +41,16 @@ perguntar: o servidor registra as chamadas da conta, e é só isso que ele vê.
    - **Contestação padronizada.** Marque o que não corresponde aos autos (outro aeroporto, partes no plural, "acórdão
      recorrido" em primeiro grau, falta de documento que está juntado). É fato do processo, e o juiz decide o que fazer
      com ele.
-2. Para cada questão, `consultar_precedentes` com `texto` nos termos do tribunal e `tribunais` (o do caso, o superior do ramo e
-   o STF). Numa chamada à parte, os números que as peças invocam, em `itens`, até 20.
-3. Ponha a `questao` (e a delimitação em `detalhes`, quando houver) de cada candidato ao lado da questão do processo.
+2. Para cada questão, `consultar_precedentes` com `consulta` nos termos do tribunal e `tribunais` (o do caso, o superior do
+   ramo e o STF). Numa chamada à parte, os números que as peças invocam, em `referencias`, até 20.
+3. Ponha a `questao` de cada candidato ao lado da questão do processo.
    Tema com questão vizinha não é o tema do processo; diga o grau de aderência e o porquê.
 4. **Suspensão antes de tudo.** Para cada tema com `suspensoes`, compare o fato oficial com o processo:
    - o `ambito` alcança o tribunal do processo?
    - o `alcance`, no texto da fonte, alcança o grau e a fase? "Recursos especiais e agravos em recurso especial" não
      é o mesmo que "em primeiro e segundo graus";
-   - `desde` e `ato`; o `fim`, com `origem` e `base`; `mantida_por_ato`. Quando o fim vem da `regra_legal`, mostre a
-     regra ao lado da falta de ato, sem dizer se a suspensão acabou.
+   - `inicio` e `ato`; o `fim` só quando a fonte publica o fim. `fim` nulo é sem ato de fim, nunca suspensão vigente:
+     mostre a situação da fonte (`situacao_fonte`, `datas`) ao lado da falta de ato, sem dizer se a suspensão acabou.
    - Quando o `alcance` vem genérico ("suspensão nacional ... CPC, art. 1.035, § 5º") e a decisão de suspensão tem
      recorte próprio, veja como o órgão revisor o lê: `buscar_julgados` no tribunal e grau dele com `"Tema N" suspensão` e os
      termos da questão, e `ler_julgado` com `consulta` a passagem que delimita. Entregue o texto oficial e a delimitação lida,
@@ -58,20 +58,21 @@ perguntar: o servidor registra as chamadas da conta, e é só isso que ele vê.
    - Compare o `alcance` com o que a parte diz dele. "Suspensão nacional dos processos" alegada sobre um tema cujo
      alcance é "recursos especiais e agravos em recurso especial" é divergência a apontar.
 5. Entregue primeiro os temas com suspensão cujo texto pode alcançar o processo: o `alcance` transcrito, o ato, a
-   `url_oficial` e a pergunta ao juiz. Depois, por questão, o que vincula (CPC, art. 927), com a situação e desde
-   quando.
+   `url_oficial` e a pergunta ao juiz. Depois, por questão, o que vincula (CPC, art. 927), com a situação como a fonte
+   a escreve e desde quando.
 
 ## (b) Conferência das duas partes
 
 Uma peça por vez, com o método de `conferir-citacoes`. Extraia tudo o que a peça cita (julgados, súmulas, temas e
-trechos entre aspas) e passe por `conferir_citacoes` em lotes de 20. Súmula e tema vão em `precedente`, com o `trecho` quando a
-peça transcreve a tese.
+trechos entre aspas) e passe os julgados por `conferir_citacoes` em lotes de 20. Súmula e tema vão a
+`consultar_precedentes` com `referencias`; o trecho que a peça transcreve se compara com a `tese`.
 
 Um relatório por peça, nesta ordem:
 
 1. diverge: campo, trecho ou proposição, com o que a peça diz e o que o acervo ou o cadastro dá;
-2. precedente cancelado, revisado, superado ou afetado com suspensão, com a data e o sucessor;
-3. não encontrado, com a cobertura do tribunal ou o `cadastro_ate`. Confira no `consultar_catalogo` o período que o tribunal
+2. precedente que a fonte dá por cancelado, revisado ou superado (a `situacao_fonte`, com a data), ou com ordem de
+   suspensão;
+3. não encontrado, com a cobertura do tribunal, ou `nao_consta_no_cadastro` com o `cadastro_em`. Confira no `consultar_catalogo` o período que o tribunal
    serve por data de publicação: julgado publicado antes dele está fora da cobertura, e não deve parecer citação
    suspeita;
 4. confere.
@@ -84,10 +85,10 @@ O dispositivo fala em "enunciado de súmula, jurisprudência ou precedente invoc
 que as partes invocaram, não só o precedente qualificado.
 
 1. **A lista.** De (b), cada súmula, tema e julgado comum invocado, com a parte e a proposição que ela tira dele.
-2. **Súmula e tema.** `consultar_precedentes` em lote: tese ou enunciado, questão, situação e o caso-líder em `processos`. Os
-   fundamentos determinantes estão no voto condutor do caso-líder: `ler_julgado` pelo `id` com `consulta` nos termos da
-   questão; o `ler_julgado` confirma o papel em `precedentes`. Sem `id`, o caso-líder não está no acervo: diga isso e indique
-   a `url_oficial`.
+2. **Súmula e tema.** `consultar_precedentes` em lote: tese ou enunciado, questão, situação e os `processos` (o `papel`
+   diz o caso-líder; nulo quando a fonte não o dá com certeza). Os fundamentos determinantes estão no voto condutor do
+   caso-líder: `buscar_julgados` com `filtros.processo` (o `rotulo`) e o tribunal, e `ler_julgado` com `consulta` nos
+   termos da questão. Sem item, o caso-líder não está no acervo: diga isso e indique a `url_oficial`.
 3. **Lei invocada.** Cada dispositivo que as partes e a minuta citam se lê em `ler_lei` na redação da data que o caso pede
    (`data`, em regra a do fato) e se confere em `conferir_citacoes`, forma `lei`; a redação de hoje pode não ser a que rege
    o fato. Data incerta traz as redações possíveis: a escolha é direito intertemporal, da decisão. Veja
@@ -100,7 +101,7 @@ que as partes invocaram, não só o precedente qualificado.
 | Invocado | Por quem | O que a parte tira dele | Tese ou ementa, situação | Fundamento determinante (passagem lida) | Na minuta |
 |---|---|---|---|---|---|
 
-O precedente cancelado ou superado também se enfrenta: o fato oficial (data, ato, sucessor) é o material da
+O precedente cancelado ou superado também se enfrenta: o fato oficial (a situação da fonte e a data) é o material da
 superação, e a redação é do juiz.
 
 ## (d) Quem revisa
@@ -150,6 +151,6 @@ Quando há pedido de dano moral, o gabinete quase sempre pergunta o valor. Use o
 - Na conversa, todo julgado, tema ou súmula do Ives vai com `([Ives](link))`, nunca com id; nunca na peça ou na
   minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do Ives com link".
 - Abra com a suspensão, se houver; depois, o que mais pesa na decisão.
-- Cada fato do cadastro vai com a `url_oficial` e o dia da `fotografia`.
+- Cada fato do cadastro vai com a `url_oficial` e o `cadastro_em` (o dia da cópia do cadastro oficial).
 - Toda chamada conta uma consulta; a que falha não conta. `consultar_precedentes` e `conferir_citacoes` contam uma por chamada, o lote inteiro.
 - Exemplos dos fluxos, com precedentes reais: [references/casos.md](references/casos.md).

@@ -9,6 +9,13 @@ O produto passa a se chamar Ives. O repositório é `cafe01/ives-plugin`, o mark
 servidor MCP declarado é `ives`, em `https://ives.ia.br/mcp`, e a skill `conectar-lexdb` passa a `conectar-ives`. As
 skills falam em Ives e a marca na conversa é `([Ives](link))`.
 
+Os precedentes na superfície nova (camada 2 do Ives): `consultar_precedentes` recebe `referencias` (até 20, com o
+tribunal) ou `consulta` (questão e tese, com `tribunais`), e cada item traz `status` (`achou` ou `nao_consta_no_cadastro`
+com `cadastro_em`), a situação e as datas literais da fonte, as suspensões (`fim` nulo é sem ato de fim, não vigência) e
+os processos com chave, rótulo e papel. Saíram a situação normalizada, as relações, `aplicacoes` e `citado_por`, os
+precedentes no topo de `buscar_julgados` e em `ler_julgado`, e a conferência de súmula e tema em `conferir_citacoes`:
+as skills falam só do que existe. Vai ao ar junto com o servidor.
+
 ## Versão 0.11.0-dev: a legislação federal (172)
 
 Duas ferramentas novas, `ler_lei` e `buscar_leis`, e a forma `lei` em `conferir_citacoes`. As skills ensinam a consultar a

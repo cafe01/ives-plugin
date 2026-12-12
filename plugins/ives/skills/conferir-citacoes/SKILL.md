@@ -29,8 +29,9 @@ Em lotes de até 20, cada citação com os campos que a peça dá: `tribunal`, `
 `data_julgamento` ou `data_publicacao`, `trecho` (o `orgao` pode ir, mas não se confere). O incidente ("AgInt no", "EDcl no") não entra no `processo`: o
 número localiza o processo, e a data citada escolhe o julgado dentro dele. Data que a peça não diz se é de julgamento
 ou de publicação: mande como a mais provável pelo estilo da citação ("j." é julgamento, "DJe" é publicação).
-Súmula e tema vão em `precedente` (`"Súmula 603/STJ"`, `"Tema 1.000/STJ"`), com o tribunal no texto e o `trecho` quando a
-peça transcreve o enunciado ou a tese.
+Súmula, tema, OJ e IRDR não vão a `conferir_citacoes`: vão a `consultar_precedentes` com `referencias` (até 20, com o
+tribunal no texto: `"Súmula 603/STJ"`, `"Tema 1.000/STJ"`). Ali vêm a `tese` (o enunciado, na súmula), a situação e as
+suspensões como a fonte as publica; o trecho que a peça transcreve se compara com a `tese`, texto contra texto.
 
 A resposta, por citação:
 - **`achou`** com o `julgado`: cada data citada volta `confere`, `diverge` (com o valor do acervo) ou
@@ -50,7 +51,7 @@ A resposta, por citação:
   nada sobre a citação: classifique como "Fora da cobertura", nunca como suspeita.
 - Só o número, sem outro campo, lista os julgados do processo.
 
-Lei vai em `lei`, a terceira forma (uma só entre `processo`, `precedente` e `lei`): `{lei: "art. 26, II, da Lei 8.213/91",
+Lei vai em `lei`, a outra forma (uma só entre `processo` e `lei`): `{lei: "art. 26, II, da Lei 8.213/91",
 trecho: "…", data: "AAAA-MM-DD"}`. O `trecho` é o texto que a peça põe entre aspas (reticências separam pedaços). A `data` é a do
 fato que a peça invoca, não a de hoje: é ela que escolhe a redação. Sem `data`, vale hoje, e uma peça sobre fato antigo
 sairia conferida contra a lei de agora. Se a peça não diz a data do fato, tire-a dos autos ou pergunte; não presuma.
@@ -80,10 +81,11 @@ três por chamada). Fora disso, `buscar_julgados` no tribunal citado com termos 
   vencido? O resultado foi o mesmo (provido, desprovido, parcialmente)?
 - **O peso**: o tribunal conheceu e decidiu o mérito, ou não conheceu (reexame de prova, falta de
   prequestionamento)? Agravo que não conhece não sustenta a tese, e citá-lo como se sustentasse é divergência.
-- **Súmula ou tema**: `conferir_citacoes` diz se existe no cadastro, o enunciado ou a tese, a situação de hoje, a suspensão em
-  vigor e se o trecho está no enunciado. A peça que cita como vigente o que está cancelado, revisado ou superado
-  diverge; a que cita tema afetado com suspensão leva o fato ao lado. Para a questão e o caso-líder, `consultar_precedentes`.
-  `nao_reconhecido` com `sem_tribunal`: repita com o tribunal.
+- **Súmula ou tema**: `consultar_precedentes` diz se consta no cadastro (`achou`, ou `nao_consta_no_cadastro` com o dia
+  da cópia, `cadastro_em`, que não prova inexistência), a `tese`, a `situacao_fonte` com `situacao_desde` e as
+  `suspensoes`. A peça que cita como vigente o que a fonte dá por cancelado, revisado ou superado diverge; a que cita tema
+  com suspensão leva o fato ao lado: âmbito, início, alcance literal e ato. `fim` nulo é sem ato de fim, nunca suspensão
+  vigente. Número sem tribunal é erro de entrada: repita com o tribunal.
 
 ## 4. Entregue um quadro
 
@@ -92,7 +94,7 @@ Uma linha por citação, nesta ordem de gravidade:
 | Situação | Quando |
 |---|---|
 | **Diverge** | Achou, e uma data, o trecho, a proposição ou o peso não bate. Diga o que a peça diz e o que o julgado diz. Relator fora do texto não é, por si, divergência: leia o julgado. |
-| **Precedente cancelado ou suspenso** | Súmula ou tema que o cadastro dá por cancelado, revisado, superado ou afetado com suspensão, com a data e o sucessor. |
+| **Precedente cancelado ou com suspensão** | Súmula ou tema que a fonte dá por cancelado, revisado ou superado (a `situacao_fonte` literal, com a data), ou com ordem de suspensão (âmbito, início, alcance e ato). |
 | **Não encontrado no acervo** | Dentro da cobertura, e as buscas não acharam. Diga o que foi tentado. |
 | **Fora da cobertura** | Tribunal ou período que o acervo não serve. |
 | **Lei em outra redação ou outro dispositivo** | `esta_em_outra_redacao` ou `esta_em_outro_dispositivo`: diga a redação certa da data e o endereço certo. |

@@ -48,7 +48,7 @@ fortes e diferentes entre si, e só o que foi lido no Ives, com a `citacao` pron
 houver). Cite o que decidiu a questão: o agravo que não conheceu do recurso não a sustenta.
 
 Lei, súmula ou tema citados de memória não são fonte conferida. Súmula e tema se conferem em `consultar_precedentes` (tese,
-situação de hoje, suspensão); a lei federal se lê em `ler_lei`, na redação da data do fato (`data`), e se confere em `conferir_citacoes` (forma `lei`). Lei estadual ou municipal, na fonte oficial, ou marque para a advogada
+situação e suspensões como a fonte as publica); a lei federal se lê em `ler_lei`, na redação da data do fato (`data`), e se confere em `conferir_citacoes` (forma `lei`). Lei estadual ou municipal, na fonte oficial, ou marque para a advogada
 conferir. Veja `pesquisar-jurisprudencia`, "A lei".
 
 ## 5. A redação
