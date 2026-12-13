@@ -34,7 +34,7 @@ contestação. O ato e a `url_oficial` vão junto, e a pergunta "sobrestar?" vai
 suspensão local como a fonte a dá e a tese.
 
 **Quem revisa.** A câmara de direito privado que o gabinete indicar: `buscar_julgados` com `limite: 0`, `tribunais: ["TJSP"]`,
-`graus: ["segundo_grau"]` e `aplica: ["Tema 1.289/STJ", "IRDR 45/TJSP"]`. Saem os números por ano; dos julgados lidos, os
+`cita: "Tema 1.289/STJ"` (e outra busca para `"IRDR 45/TJSP"`). Saem os números por ano; dos julgados lidos, os
 da câmara (o texto diz quem julgou) dão duas ou três ementas, sem prever o resultado.
 
 **Contraste de alcance.** O Tema 1.116/STJ (consignado de pessoa analfabeta) também tem suspensão nacional, mas o

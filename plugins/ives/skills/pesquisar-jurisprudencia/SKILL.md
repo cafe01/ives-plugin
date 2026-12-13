@@ -15,7 +15,7 @@ ferramenta, filtro ou campo.
    recorte servido, quantos julgados têm data de julgamento e de publicação, e os campos servidos (processo e as duas
    datas). Campo que um tribunal não serve não se filtra nem se confere ali. Tribunal fora do acervo não se prova
    por busca vazia.
-   `buscar_julgados` exige `filtros.tribunais`, e não há busca no acervo inteiro. Escolha antes de buscar:
+   `buscar_julgados` exige `tribunais`, e não há busca no acervo inteiro. Escolha antes de buscar:
    - o tribunal do caso;
    - os superiores do ramo: STJ na justiça estadual e na federal, TST no trabalho, TSE no eleitoral, STM no militar;
    - o STF.
@@ -34,28 +34,27 @@ ferramenta, filtro ou campo.
      `ato`. `fim` nulo quer dizer sem ato de fim, nunca suspensão vigente: diga o que o cadastro mostra e não conclua.
    - O acórdão que fixou a tese: `processos` traz cada processo com a chave, o `rotulo` como a fonte escreve e o `papel`
      (`caso_lider`, `representativo`…; nulo quando a fonte não o dá com certeza, como nas controvérsias do STJ). Para
-     ler, `buscar_julgados` com `filtros.processo` (o rótulo) e o tribunal. Sem item, ele não está no acervo: use a
+     ler, `buscar_julgados` com `processo` (o rótulo) e o tribunal. Sem item, ele não está no acervo: use a
      `url_oficial`.
    - `nao_consta_no_cadastro` vem com `cadastro_em`, o dia da cópia do cadastro oficial: não prova que o precedente não
      existe.
-3. **Veja a distribuição antes de ler.** `buscar_julgados` com `limite: 0` devolve só `facetas` (tribunal, tipo, ano de
-   julgamento e de publicação); `facetas: true` traz a distribuição junto com os itens. Elas contam documentos com
-   todos os termos. Relator e órgão julgador não são filtro nem faceta: os nomes estão no texto de cada julgado, como o
+3. **Veja a distribuição antes de ler.** `buscar_julgados` com `limite: 0` devolve só a contagem exata (`total`,
+   `por_tribunal`, `por_ano`, `por_tipo`): julgados com todos os termos. Relator e órgão julgador não são filtro nem faceta: os nomes estão no texto de cada julgado, como o
    tribunal os escreveu. Para saber como a câmara ou o relator do caso decide, busque no tribunal do caso, leia os
-   julgados e veja no texto quem julgou. `filtros.aplica` (`"Tema 1.046/STF"`, `"art. 489 do CPC"`) traz os julgados que
+   julgados e veja no texto quem julgou. `cita` (`"Tema 1.046/STF"`, `"art. 489 do CPC"`) traz os julgados que
    citam o precedente ou o artigo. Citar não é aplicar: o julgado pode afastar o precedente; leia antes de afirmar.
 4. **Escreva como o tribunal escreve** (abaixo).
 5. **Leia focado** e confirme que a passagem é fundamento adotado (abaixo).
 6. **Procure o contrário, de propósito.** Uma busca com os termos da tese oposta (`-` para tirar o que polui), no
    mesmo tribunal e no superior. Divergência entre órgãos é informação, não ruído.
-7. **Confira cada citação antes de entregar.** Use a `citacao` que `ler_julgado` monta: ela traz o tribunal, o número e
+7. **Confira cada citação antes de entregar.** Use a `referencia` que `ler_julgado` monta: ela traz o tribunal, o número e
    as datas de julgamento e de publicação que o tribunal serve. Órgão e relator, quando a citação os pede, vêm do texto
    do julgado, como o tribunal os escreveu. Passe todas as citações da entrega por `conferir_citacoes`,
    num lote, com o trecho entre aspas que você vai transcrever. Citação que não nasceu no Ives (peça alheia,
    modelo antigo, memória do modelo) se confere com `conferir-citacoes`. Se não achar, diga "não encontrado no
    acervo" e a cobertura daquele tribunal, nunca "inexistente".
 8. **Cite poucos, fortes e diferentes entre si**: de dois a quatro por ponto central, de órgãos, graus ou posições
-   diferentes. Itens com `iguais` alto são ementa de modelo: uma posição só, com a contagem.
+   diferentes. Itens com `iguais` alto (a mesma ementa no mesmo tribunal) são ementa de modelo: uma posição só, com a contagem.
 9. **Saiba o que vincula quem** (abaixo).
 10. **Pare quando a questão estiver sustentada.** Mais buscas por citações equivalentes custam cota e contexto.
 
@@ -92,8 +91,8 @@ citada de memória não é fonte conferida: leia-a.
 - **O que o Planalto escreve, literal.** `norma.situacao_fonte` ("Revogada pela Lei nº…") e `notas` ("Vide ADI nº…") são o
   texto da fonte: leia-os e cite. Revogação tácita e inconstitucionalidade que o Planalto não marca não estão no
   servidor. Nunca escreva "vigente" como conclusão sobre a lei.
-- **Da lei aos julgados.** A `chave` do dispositivo é também o filtro de `buscar_julgados` (`filtros.aplica`, com
-  `tribunais`). A remissão vai até o inciso: peça o dispositivo que importa ("art. 85, § 11, do CPC", "art. 5º, LXXIV, da
+- **Da lei aos julgados.** A `chave` do dispositivo é também o filtro de `buscar_julgados` (`cita`, com
+  `tribunais`). A citação vai até o inciso: peça o dispositivo que importa ("art. 85, § 11, do CPC", "art. 5º, LXXIV, da
   CF"); o parágrafo e o caput trazem também os incisos deles; a alínea é cortada no inciso, com aviso. Citar o
   dispositivo não é aplicá-lo; leia antes de afirmar.
 
@@ -124,35 +123,36 @@ Diga isso ao usuário, para que uma citação verdadeira e antiga não pareça f
 - A busca é lexical: palavras, não sentidos. Use os termos da ementa, não a pergunta do cliente.
   Bom: `"plano de saúde" (negativa OR recusa) "home care"`. Ruim: uma frase de petição com doze palavras.
 - Termos soltos são todos exigidos. `"frase"` exige a sequência; `OR`, `AND`, `-exclusão` e parênteses valem.
-- Se o E achar pouco, a página se completa com itens que casam parte dos termos e vem `relaxada`: são pistas, não
-  resultado. A ordem por data (`ordem: "julgamento"` ou `"publicacao"`) nunca relaxa, e quem não tem aquela data
-  vem ao fim.
+- Todas as palavras são exigidas, sempre: a busca nunca afrouxa para ou. Poucos resultados pedem menos termos ou `OR`.
+  `ordem` é `relevancia` (padrão com consulta), `data` (a do julgamento, ou a da publicação quando a fonte só dá essa) ou
+  `amostra` (sem consulta: uma amostra estável do recorte).
 - Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
   `(decisão OR decisões)`.
-- Muitos resultados pedem frase, menos tribunais ou filtro (`graus`, `tipos`, `processo`, `aplica`, `cita`,
-  `julgamento {de, ate}`, `publicacao {de, ate}`). Quem filtra por uma data só recebe julgados com aquela data
-  conhecida; o `consultar_catalogo` diz quantos a têm em cada tribunal. Poucos pedem
-  menos termos, `OR` ou mais tribunais do ramo. `ramos` não é filtro de `buscar_julgados`: o ramo serve para escolher as siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
-- Casar só em `voto` ou `corpo` (`casou_em`) costuma ser citação incidental; prefira o que casa na ementa ou no
-  dispositivo.
+- Muitos resultados pedem frase, menos tribunais ou filtro (`tipo`, `processo`, `cita`, `periodo {de, ate}`). O `periodo`
+  vale para a data do julgado; o `consultar_catalogo` diz o período de cada tribunal e o preenchimento de cada data. Poucos
+  pedem menos termos, `OR` ou mais tribunais do ramo. O ramo não é filtro de `buscar_julgados`: serve para escolher as
+  siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule. O cursor vence (`cursor_vencido`) se um
+  tribunal foi recarregado: repita a busca.
+- A busca olha a ementa ou, quando o julgado não tem ementa, o início do texto (o `trecho` diz de qual); o voto só se lê
+  com `ler_julgado`.
 
 ## Leia focado
 
-- `ler_julgado` sem `partes` traz ementa, dispositivo e o índice das `secoes` com o tamanho. Basta para decidir se serve.
-  Traz também `remissoes` (o que o julgado cita).
+- `ler_julgado` sem `partes` traz abertura, ementa e dispositivo e a lista das `secoes` que o julgado tem. Basta para
+  decidir se serve. Traz também `cita` (o que o julgado cita). `integral: false` no topo: a fonte só deu a ementa.
 - Julgado que cita súmula ou tema: antes de citá-lo pela tese, veja o precedente em `consultar_precedentes` (a situação e
   as suspensões de hoje, como a fonte as publica).
-- `ler_julgado` com `consulta` devolve até cinco passagens, cada uma com `papel` e `posicao`. Para ler em volta, `ler_julgado` com
-  `posicao` (e `janela`, padrão 2000). `partes` (`relatorio`, `voto`, `voto_vencido`, `integra`…) só quando precisar dos
+- `ler_julgado` com `consulta` devolve até cinco passagens, cada uma com `parte` e `posicao`. Para ler em volta, `ler_julgado` com
+  `posicao` (e `janela`, padrão 2000). `partes` (`relatorio`, `voto`, `voto_vencido`, `dispositivo`, `integra`) só quando precisar dos
   fatos ou da razão de decidir; texto longo vem em `pagina`.
-- Fundamento adotado não é alegação de parte, transcrição de outro julgado nem voto vencido. O papel `voto_vencido`
-  só aparece onde o texto foi segmentado; em `outro` ou `corpo`, confira pelo contexto.
+- Fundamento adotado não é alegação de parte, transcrição de outro julgado nem voto vencido. A parte `voto_vencido`
+  só existe onde o texto foi segmentado; sem ela, confira pelo contexto na `integra`.
 
 ## Busca pelo número
 
-Com o número do processo (CNJ, ou sigla e número nos superiores: `"AREsp 2.004.684"`), `filtros.processo` dispensa a
+Com o número do processo (CNJ, ou sigla e número nos superiores: `"AREsp 2.004.684"`), `processo` dispensa a
 consulta e traz todos os julgados daquele processo: a apelação, os embargos, o agravo interno. Use-o quando a peça, o
-cliente ou um julgado lido cita outro pelo número. `filtros.cita` (`"REsp 1.234.567/SP"`) faz o caminho inverso: os
+cliente ou um julgado lido cita outro pelo número. `cita` (`"REsp 1.234.567/SP"`) faz o caminho inverso: os
 julgados que citam aquele.
 
 ## O peso de cada julgado

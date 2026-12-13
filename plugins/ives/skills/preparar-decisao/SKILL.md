@@ -87,7 +87,7 @@ que as partes invocaram, não só o precedente qualificado.
 1. **A lista.** De (b), cada súmula, tema e julgado comum invocado, com a parte e a proposição que ela tira dele.
 2. **Súmula e tema.** `consultar_precedentes` em lote: tese ou enunciado, questão, situação e os `processos` (o `papel`
    diz o caso-líder; nulo quando a fonte não o dá com certeza). Os fundamentos determinantes estão no voto condutor do
-   caso-líder: `buscar_julgados` com `filtros.processo` (o `rotulo`) e o tribunal, e `ler_julgado` com `consulta` nos
+   caso-líder: `buscar_julgados` com `processo` (o `rotulo`) e o tribunal, e `ler_julgado` com `consulta` nos
    termos da questão. Sem item, o caso-líder não está no acervo: diga isso e indique a `url_oficial`.
 3. **Lei invocada.** Cada dispositivo que as partes e a minuta citam se lê em `ler_lei` na redação da data que o caso pede
    (`data`, em regra a do fato) e se confere em `conferir_citacoes`, forma `lei`; a redação de hoje pode não ser a que rege
@@ -107,9 +107,9 @@ superação, e a redação é do juiz.
 ## (d) Quem revisa
 
 O órgão que julga o recurso contra a decisão (a câmara ou a turma do tribunal, a turma do superior) o gabinete sabe;
-se não, pergunte. `buscar_julgados` com `limite: 0`, o tribunal dele (e `graus`) e os termos da questão: as facetas dão
-a distribuição por ano. O órgão não é filtro nem faceta: está no texto de cada julgado, e é lendo que se separa o que
-aquela câmara ou turma julgou. Com `filtros.aplica` (`["Tema 1.289/STJ"]`), os acórdãos que citam o precedente. Leia
+se não, pergunte. `buscar_julgados` com `limite: 0`, o tribunal dele (e `tipo`) e os termos da questão: a contagem dá
+a distribuição por ano. O órgão não é filtro: está no texto de cada julgado, e é lendo que se separa o que
+aquela câmara ou turma julgou. Com `cita` (`"Tema 1.289/STJ"`), os acórdãos que citam o precedente. Leia
 alguns antes de afirmar como o órgão decide: citar não diz se aplicou ou afastou.
 Entregue números e duas ou três ementas lidas. Não preveja o resultado do recurso.
 
@@ -118,7 +118,7 @@ Entregue números e duas ou três ementas lidas. Não preveja o resultado do rec
 Quando há pedido de dano moral, o gabinete quase sempre pergunta o valor. Use o método bifásico:
 
 1. **Valor-base do grupo de casos.** No tribunal do órgão revisor, `buscar_julgados` com os termos do fato (`"perda de conexão" pernoite`,
-   `"material cirúrgico" negativa`) e `graus`, desde a data que importa (`julgamento {de}`). Leia três a cinco ementas,
+   `"material cirúrgico" negativa`) e `tipo`, desde a data que importa (`periodo {de}`). Leia três a cinco ementas,
    de preferência do próprio órgão revisor (o texto diz quem julgou), e anote, de cada uma, o fato que pesou e o valor
    fixado ou mantido. Entregue a faixa, com o processo, o órgão e a data
    de cada valor. Valor que só aparece na busca, sem leitura, não entra.

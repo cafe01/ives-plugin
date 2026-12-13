@@ -5,7 +5,7 @@ description: Confira as citações de jurisprudência de uma peça, sentença, p
 
 # Conferir citações
 
-O trabalho: dizer, para cada julgado citado (e, na forma `lei`, para cada dispositivo de lei), se ele está no acervo, se os dados batem e se o trecho entre aspas está no
+O trabalho: dizer, para cada julgado citado, se ele está no acervo, se os dados batem e se o trecho entre aspas está no
 texto. É o uso na peça da outra parte (o que ela cita existe e diz isso?), na sentença, no modelo antigo do escritório e
 na revisão final da própria peça, em que relator e data de julgados parecidos se trocam.
 
@@ -15,7 +15,7 @@ Ferramentas: `conferir_citacoes`, `ler_julgado`, `buscar_julgados`, `ler_lei` e 
 
 Leia o texto inteiro e liste cada referência a julgado, súmula ou tema, uma por linha, com o que a peça afirma dela:
 
-- tribunal e número (`REsp 1.234.567/SP`, `AgInt no AREsp 2.004.684/SP`, `AC 1001234-56.2021.8.26.0100`), órgão,
+- tribunal e número (`REsp 1.234.567/SP`, `AgInt no AREsp 2.004.684/SP`, `AC 1001234-56.2021.8.26.0100`),
   relator, data de julgamento ou de publicação (diga qual, se a peça disser);
 - o trecho entre aspas, se houver;
 - a proposição que a peça apoia nela, em uma linha.
@@ -25,52 +25,34 @@ sustentam o pedido principal.
 
 ## 2. Passe-as por `conferir_citacoes`
 
-Em lotes de até 20, cada citação com os campos que a peça dá: `tribunal`, `processo`, `relator`,
-`data_julgamento` ou `data_publicacao`, `trecho` (o `orgao` pode ir, mas não se confere). O incidente ("AgInt no", "EDcl no") não entra no `processo`: o
-número localiza o processo, e a data citada escolhe o julgado dentro dele. Data que a peça não diz se é de julgamento
-ou de publicação: mande como a mais provável pelo estilo da citação ("j." é julgamento, "DJe" é publicação).
+Em lotes de até 20, cada citação com os campos que a peça dá: `processo` (obrigatório), `tribunal`, `relator`,
+`data_julgamento`, `data_publicacao`, `data` (a que a peça não rotula), `trecho`. O incidente ("AgInt no", "EDcl no") não
+entra no `processo`: o número localiza o processo, e o trecho ou a data escolhe o julgado dentro dele. Data que a peça
+não diz se é de julgamento ou de publicação: mande em `data`.
 Súmula, tema, OJ e IRDR não vão a `conferir_citacoes`: vão a `consultar_precedentes` com `referencias` (até 20, com o
 tribunal no texto: `"Súmula 603/STJ"`, `"Tema 1.000/STJ"`). Ali vêm a `tese` (o enunciado, na súmula), a situação e as
-suspensões como a fonte as publica; o trecho que a peça transcreve se compara com a `tese`, texto contra texto.
+suspensões como a fonte as publica; o trecho que a peça transcreve se compara com a `tese`, texto contra texto. A lei se
+confere com `ler_lei`, na data do fato.
 
-A resposta, por citação:
-- **`achou`** com o `julgado`: cada data citada volta `confere`, `diverge` (com o valor do acervo) ou
-  `nao_verificavel` (o tribunal não serve aquela data). O relator é procurado no texto do julgado, como o tribunal o
-  escreveu: `confere` quando o nome está lá; `nao_verificavel` quando não está, o que não é divergência (o texto que
-  temos pode não trazer o nome). O órgão não se confere: se importar, leia-o no texto com `ler_julgado`. O trecho é
-  procurado exato, só a formatação pode variar (espaços, quebras de linha, caixa, aspas, hífens): volta está no texto
-  ou não está no texto que temos (uma palavra trocada basta), e `so_ementa` quando o acervo só tem a ementa. Trecho que
-  não está: leia o julgado e ache a frase verdadeira antes de apontar o erro.
-- **`achou` sem `julgado`**: o processo está no acervo, mas nenhum julgado dele tem a data que a peça cita; a data vem
-  `diverge` com os valores dos julgados que existem, e `outros` os lista. Pode ser erro da citação ou um julgado do
-  processo que o acervo não tem: leia os `outros` antes de concluir.
-- **`ambiguo`**: mais de um julgado do processo serve; `outros` os lista. Leia e escolha pelo que a peça afirma.
-- **`nao_encontrado`**: com a cobertura daquele tribunal (o período por julgamento e por publicação) e um `aviso`.
-  Se a resposta pedir o tribunal, repita com ele.
-- **`fora_da_cobertura`**: a data citada está fora do período que o acervo serve daquele tribunal. Não achar não diz
-  nada sobre a citação: classifique como "Fora da cobertura", nunca como suspeita.
-- Só o número, sem outro campo, lista os julgados do processo.
+A resposta, por citação, tem `status`:
+- **`achou`**: o processo está no acervo e um julgado foi fixado (`fixado_por`: `unico`, `trecho` ou `data`); vêm o
+  `julgado` (id, `referencia` pronta, `leitor`) e os `campos`, cada um com um `veredicto`:
+  - `confere` e `diverge`: só para o tribunal e as datas que a fonte declara; `diverge` traz o valor em `declarado`.
+  - `esta_no_texto` e `nao_esta_no_texto`: o trecho, a data sem rótulo e o relator procurados no texto do julgado, exatos
+    (só a formatação varia: espaços, caixa, aspas, hífens, datas por extenso); `esta_no_texto` traz a `posicao`, que
+    `ler_julgado` abre com `posicao` e `janela`.
+  - `conferir_no_texto`: o banco não estabeleceu (a fonte não declara aquela data para o julgado; o nome do relator não
+    aparece). Não é divergência: leia o julgado. O relator nunca diverge: o nome no texto não diz o papel de quem o tem.
+  - `integral: false` no resultado: a fonte só deu a ementa; trecho ou nome fora dela não está no que temos.
+- **`ambiguo`**: mais de um julgado do processo serve e nada o fixou; `julgados` os lista (com `referencia` e `leitor`).
+  Leia e escolha pelo que a peça afirma. Sem julgado fixado, nenhuma data diverge.
+- **`numero_invalido`**: o dígito verificador do CNJ não fecha: erro de digitação da citação, não do acervo.
+- **`nao_esta_no_acervo`**: com o `acervo` do tribunal (o período servido e quantos julgados ele tem no ano citado).
+  Se a resposta pedir o tribunal, repita com ele. Não achar não diz nada sobre a citação quando a data fica fora do
+  período: classifique como "Fora da cobertura", nunca como suspeita.
 
-Lei vai em `lei`, a outra forma (uma só entre `processo` e `lei`): `{lei: "art. 26, II, da Lei 8.213/91",
-trecho: "…", data: "AAAA-MM-DD"}`. O `trecho` é o texto que a peça põe entre aspas (reticências separam pedaços). A `data` é a do
-fato que a peça invoca, não a de hoje: é ela que escolhe a redação. Sem `data`, vale hoje, e uma peça sobre fato antigo
-sairia conferida contra a lei de agora. Se a peça não diz a data do fato, tire-a dos autos ou pergunte; não presuma.
-O resultado tem dois níveis. `lei`: `achou`, `nao_encontrado`, `ambiguo` (com as candidatas no aviso), `nao_reconhecido`,
-`sem_texto` (o Planalto não publica o texto) ou `fora_da_vigencia`. Com o dispositivo achado, `na_data` diz a redação do dia e `trecho`:
-- **`esta`**: o trecho está na redação da data.
-- **`com_diferencas`**: está, com palavras diferentes; vem a passagem real.
-- **`esta_em_outra_redacao`**: é de uma redação anterior ou posterior; vem qual e de quando a quando. Pode ser a peça
-  citando a lei de hoje para fato antigo (ou o contrário). Confira a data do fato antes de apontar erro.
-- **`esta_em_outro_dispositivo`**: o texto existe na mesma norma, em outro artigo ou parágrafo: a peça errou o endereço.
-- **`nao_esta`**: não achou nem na redação da data, nem nas outras, nem em outro dispositivo da norma.
-Sem `trecho`, confere que o dispositivo existe e qual redação produzia efeitos na data; na janela de uma redação de data
-incerta, `na_data` diz as duas possíveis. Como a de julgado, a conferência de lei não diz "falso"; e o servidor não diz
-"vigente": revogação tácita e inconstitucionalidade só como o Planalto as escreve. Para ler o dispositivo inteiro, a
-trilha ou as outras redações, `ler_lei` pelo `id`, na mesma data.
-
-Citação sem número, só com trecho: `conferir_citacoes` procura a frase na ementa e no dispositivo do tribunal informado (até
-três por chamada). Fora disso, `buscar_julgados` no tribunal citado com termos distintivos da ementa transcrita e
-`julgamento {de, ate}` em volta da data. Termo parecido em outro processo não é o julgado citado.
+Citação sem número, só com trecho: `buscar_julgados` no tribunal citado com termos distintivos da ementa transcrita e
+`periodo` em volta da data. Termo parecido em outro processo não é o julgado citado.
 
 ## 3. Confira o conteúdo
 
@@ -93,14 +75,14 @@ Uma linha por citação, nesta ordem de gravidade:
 
 | Situação | Quando |
 |---|---|
-| **Diverge** | Achou, e uma data, o trecho, a proposição ou o peso não bate. Diga o que a peça diz e o que o julgado diz. Relator fora do texto não é, por si, divergência: leia o julgado. |
+| **Diverge** | Achou, e uma data (`diverge`), o trecho (`nao_esta_no_texto`), a proposição ou o peso não bate. Diga o que a peça diz e o que o julgado diz. `conferir_no_texto` não é, por si, divergência: leia o julgado. |
 | **Precedente cancelado ou com suspensão** | Súmula ou tema que a fonte dá por cancelado, revisado ou superado (a `situacao_fonte` literal, com a data), ou com ordem de suspensão (âmbito, início, alcance e ato). |
 | **Não encontrado no acervo** | Dentro da cobertura, e as buscas não acharam. Diga o que foi tentado. |
 | **Fora da cobertura** | Tribunal ou período que o acervo não serve. |
-| **Lei em outra redação ou outro dispositivo** | `esta_em_outra_redacao` ou `esta_em_outro_dispositivo`: diga a redação certa da data e o endereço certo. |
+| **Lei em outra redação ou outro dispositivo** | Conferida com `ler_lei` na data do fato: diga a redação certa da data e o endereço certo. |
 | **Confere** | Número, datas, trecho e proposição batem. |
 
-Para cada uma: a citação como está na peça, o link do Ives e a `citacao` pronta quando achou, e a correção sugerida
+Para cada uma: a citação como está na peça, o link do Ives e a `referencia` pronta quando achou, e a correção sugerida
 quando divergir.
 
 **Nunca escreva "falso", "inexistente" ou "inventado".** O acervo é de acórdãos colegiados, a partir de certa data em
