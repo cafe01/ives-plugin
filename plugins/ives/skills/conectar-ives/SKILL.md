@@ -32,7 +32,7 @@ criando conta, trocando chave ou assinando plano.
 
 ## Conferir a superfície
 
-As ferramentas são `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado`, `conferir_citacoes`, `ler_lei` e `buscar_leis`. Se o host anunciar os nomes antigos (`catalogo`, `buscar`, `ler`, `conferir`, `precedentes`) ou outras (`pesquisa`,
+As ferramentas são `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado`, `conferir_citacoes`, `ler_lei`, `buscar_leis` e `carregar_metodo`. Se o host anunciar os nomes antigos (`catalogo`, `buscar`, `ler`, `conferir`, `precedentes`) ou outras (`pesquisa`,
 `historico`) ou outra assinatura, o plugin ou o servidor está desatualizado: oriente atualizar e recarregar o host;
 não adapte chamadas a um contrato antigo.
 

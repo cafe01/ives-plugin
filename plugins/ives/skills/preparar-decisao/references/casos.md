@@ -66,7 +66,7 @@ esse texto e não diz que o processo está suspenso, nem que não está.
 ```
 
 - O cadastro dá o REsp 1763462 como `caso_lider` do Tema 1.000/STJ. Com o acórdão no acervo, o relator citado não
-  está no texto (`nao_verificavel`) e o órgão não se confere: `ler_julgado` mostra no texto o relator e a Segunda
+  está no texto (`conferir_no_texto`) e o órgão não se confere: `ler_julgado` mostra no texto o relator e a Segunda
   Seção, e a divergência se aponta com a passagem lida. Sem ele, `nao_encontrado`; o processo ser caso-líder de um
   repetitivo já mostra que não é julgado comum de turma.
 - A Súmula 372/STJ, que a contestação também invoca, vem com o enunciado e sem marca de situação ("Na ação de exibição

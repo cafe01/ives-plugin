@@ -74,7 +74,10 @@ citada de memória não é fonte conferida: leia-a.
   uma e não a escolhe. Se a peça não diz a data, tire-a dos autos ou pergunte; não presuma.
 - **O que volta.** `status`: `achou`; `nao_encontrado` (a norma ou o dispositivo não está no acervo: não prova que não
   exista); `fora_da_vigencia` (a data cai antes do início ou depois do fim da norma, as duas datas certas; o servidor
-  não troca de norma sozinho: o art. 85 do CPC/2015 não é o do CPC/1973). `texto` traz o dispositivo com os filhos, e o
+  não troca de norma sozinho: o art. 85 do CPC/2015 não é o do CPC/1973); `nao_existia_na_data` (a norma vigia, mas o
+  dispositivo pedido não existia no dia: um § ou inciso incluído por lei posterior; `redacao_mais_proxima` traz a primeira
+  redação dele com `desde` e a lei que a deu, nulo e `incerta` quando a data da lei não se prova; o item não traz `texto`:
+  não cite o caput como se fosse o dispositivo). `texto` traz o dispositivo com os filhos, e o
   caput na trilha (`trilha`): leia a trilha antes de concluir. `redacao` diz desde quando a redação produz efeitos, por
   qual fórmula da cláusula de vigência (`publicacao`, `prazo`, `data_expressa`), até quando e quem a deu (`dada_por`).
 - **Data incerta.** Quando a cláusula de vigência não tem fórmula fixa (vigência composta, "produção de efeitos",
@@ -129,7 +132,9 @@ Diga isso ao usuário, para que uma citação verdadeira e antiga não pareça f
 - Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
   `(decisão OR decisões)`.
 - Muitos resultados pedem frase, menos tribunais ou filtro (`tipo`, `processo`, `cita`, `periodo {de, ate}`). O `periodo`
-  vale para a data do julgado; o `consultar_catalogo` diz o período de cada tribunal e o preenchimento de cada data. Poucos
+  vale para a data do julgado; o `consultar_catalogo` diz o período de cada tribunal e o preenchimento de cada data. Período
+  inteiro fora do que o tribunal serve, ou que começa antes dele, volta com um aviso em `avisos`: `total: 0` ali não prova que
+  o julgado não existe. Poucos
   pedem menos termos, `OR` ou mais tribunais do ramo. O ramo não é filtro de `buscar_julgados`: serve para escolher as
   siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule. O cursor vence (`cursor_vencido`) se um
   tribunal foi recarregado: repita a busca.

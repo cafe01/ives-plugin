@@ -52,7 +52,7 @@ perguntar: o servidor registra as chamadas da conta, e é só isso que ele vê.
    - `inicio` e `ato`; o `fim` só quando a fonte publica o fim. `fim` nulo é sem ato de fim, nunca suspensão vigente:
      mostre a situação da fonte (`situacao_fonte`, `datas`) ao lado da falta de ato, sem dizer se a suspensão acabou.
    - Quando o `alcance` vem genérico ("suspensão nacional ... CPC, art. 1.035, § 5º") e a decisão de suspensão tem
-     recorte próprio, veja como o órgão revisor o lê: `buscar_julgados` no tribunal e grau dele com `"Tema N" suspensão` e os
+     recorte próprio, veja como o órgão revisor o lê: `buscar_julgados` no tribunal que o revisa (a turma recursal é tribunal próprio, `TJES-TR`) com `"Tema N" suspensão` e os
      termos da questão, e `ler_julgado` com `consulta` a passagem que delimita. Entregue o texto oficial e a delimitação lida,
      lado a lado.
    - Compare o `alcance` com o que a parte diz dele. "Suspensão nacional dos processos" alegada sobre um tema cujo
