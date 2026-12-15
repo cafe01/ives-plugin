@@ -71,11 +71,28 @@ solto. É a forma da quase totalidade das peças e sentenças:
    parágrafo, a referência entre parênteses.
 3. **O destaque:** as passagens que sustentam o argumento da peça vão em **negrito sublinhado** dentro da ementa; o
    resto fica em texto normal.
-4. **A referência**, no padrão de cada tribunal. TJES: `(TJES, 1ª Câmara Cível, AGRAVO DE INSTRUMENTO,
-   50031520620228080000, Des. JULIO CESAR COSTA DE OLIVEIRA, JULGADO em 22/06/2022)`. STJ: `(REsp n. 2.186.400/SP,
-   relatora Ministra Nancy Andrighi, Terceira Turma, julgado em 17/6/2025, DJEN de 27/6/2025.)`.
-   A `referencia` do Ives traz o tribunal, o número e as datas; órgão e relator saem do texto do julgado lido (o
-   cabeçalho, a assinatura do voto), como o tribunal os escreveu, nunca de memória.
+4. **A referência**, no fim do bloco, entre parênteses. Ela não está na ementa: vem da ficha do julgado (o que o
+   tribunal publica sobre ele) e do texto. Os elementos são os do ofício (ABNT NBR 6023 e os padrões que os tribunais
+   publicam), não os de uma ferramenta ou de um escritório:
+   - tribunal;
+   - órgão julgador (câmara, turma, seção);
+   - classe e número;
+   - relator, e o relator para o acórdão quando o relator ficou vencido;
+   - data de julgamento;
+   - publicação (DJe ou DJEN e a data), quando houver. Quando a citação prova divergência, ela é indispensável:
+     "citação do repositório … em que houver sido publicado o acórdão divergente" (CPC, arts. 1.029, § 1º, e 1.043, § 4º).
+
+   A ordem segue o padrão que o tribunal citado publica, quando publica um. O do STJ: `(REsp n. 2.186.400/SP,
+   relatora Ministra Nancy Andrighi, Terceira Turma, julgado em 17/6/2025, DJEN de 27/6/2025.)`. Sem padrão do
+   tribunal, os mesmos elementos na ordem acima.
+
+   **Cada elemento com o rótulo que a fonte declara.** Data sem rótulo não é "julgado em": a juntada do acórdão no PJe
+   do TJES não é a data do julgamento. O nome que a ficha dá ao magistrado não é o relator sem que o texto o confirme:
+   no TJES a ficha traz o titular do gabinete mesmo quando quem relatou foi o substituto, que assina a ementa. A
+   `referencia` do Ives traz tribunal, número e as datas com rótulo; órgão e relator saem do texto lido (abertura,
+   cabeçalho da ementa, dispositivo, assinatura do voto), como o tribunal os escreveu, nunca de memória. O elemento que
+   nem a ficha nem o texto dão se busca na fonte oficial; não achando, marque-o (`[DATA DO JULGAMENTO A CONFERIR]`) e
+   diga nas notas.
 
 No `.md`, o bloco vai como citação (`>`), com `**<u>…</u>**` no destaque; no `.docx`, recuo de 4 cm. Se o acervo
 não tiver a ementa inteira, busque-a na fonte oficial; não achando, marque `[EMENTA INTEGRAL A CONFERIR]` nas notas.
